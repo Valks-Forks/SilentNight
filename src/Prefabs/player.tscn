@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://ca8annw6inoo"]
+
+[ext_resource type="Script" uid="uid://b5utcwv4orwjd" path="res://Prefabs/Player.cs" id="1_5wxv7"]
+[ext_resource type="Texture2D" uid="uid://etd12yw30v8h" path="res://Textures/character.png" id="1_y6xdh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5wxv7"]
+radius = 2.0
+
+[sub_resource type="Gradient" id="Gradient_5wxv7"]
+offsets = PackedFloat32Array(0, 0.528169)
+colors = PackedColorArray(1, 1, 1, 1, 0.980392, 0.980392, 0.980392, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y5hcb"]
+gradient = SubResource("Gradient_5wxv7")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 2
+motion_mode = 1
+script = ExtResource("1_5wxv7")
+_speed = 32.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5wxv7")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -4)
+energy = 0.5
+texture = SubResource("GradientTexture2D_y5hcb")
+texture_scale = 5.0
+
+[node name="Character" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -6)
+texture = ExtResource("1_y6xdh")
