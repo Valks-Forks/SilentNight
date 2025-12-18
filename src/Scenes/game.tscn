@@ -1,11 +1,10 @@
-[gd_scene load_steps=23 format=4 uid="uid://bmii3uftb3evn"]
+[gd_scene load_steps=22 format=4 uid="uid://bmii3uftb3evn"]
 
 [ext_resource type="Texture2D" uid="uid://wnvwuv5n5cr1" path="res://Textures/tilemap.png" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://he51hlfq76bq" path="res://Scripts/Workshop.cs" id="1_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://ca8annw6inoo" path="res://Prefabs/player.tscn" id="2_qxrlw"]
 [ext_resource type="Script" uid="uid://ktb3u5vswamd" path="res://Scripts/tile_map.gd" id="2_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dyc2qwg3xjusa" path="res://Prefabs/candle_tower.tscn" id="4_3dryh"]
-[ext_resource type="PackedScene" uid="uid://jwci2yq06ey8" path="res://Prefabs/dummy_enemy.tscn" id="5_wowpa"]
 [ext_resource type="Script" uid="uid://cefs240pyhlbv" path="res://Scripts/EnemySpawner.cs" id="6_i6g32"]
 [ext_resource type="Resource" uid="uid://jsf3l7wyp6qw" path="res://Resources/dummy_enemy_spawn.tres" id="7_v158k"]
 [ext_resource type="Curve" uid="uid://beuf2kr5nkyuu" path="res://Resources/enemy_spawner_min_curve.tres" id="8_h4fw4"]
@@ -114,9 +113,6 @@ color = Color(0.19395, 0.20064, 0.410902, 1)
 [node name="CandleTower" parent="." instance=ExtResource("4_3dryh")]
 position = Vector2(29, 38)
 _executionInterval = 1.0
-
-[node name="DummyEnemy" parent="." instance=ExtResource("5_wowpa")]
-position = Vector2(52, 53)
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 position = Vector2(212, 221)

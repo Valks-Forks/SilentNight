@@ -10,6 +10,7 @@
 size = Vector2(30, 30)
 
 [node name="DummyEnemy" type="CharacterBody2D" node_paths=PackedStringArray("_healthBar", "_navigationAgent")]
+z_index = 2
 scale = Vector2(0.05, 0.05)
 motion_mode = 1
 script = ExtResource("1_20dl3")
@@ -39,7 +40,6 @@ texture_progress = ExtResource("5_o18w3")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 1.0
 target_desired_distance = 1.0
-path_postprocessing = 1
 debug_enabled = true
 debug_use_custom = true
 debug_path_custom_color = Color(0.154828, 0.535128, 0.533918, 1)
