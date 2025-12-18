@@ -7,9 +7,15 @@ public partial class Projectile : Node2D
 	[Export] private float _speed = 16f;
 	[Export] private int _damage = 1;
 	
+	[Export] private bool _dieAfterTime = false;
+	[Export] private float _lifetime = 5f;
+	[Export] private bool _isHoming = true;
+	
 	private bool _hasTarget = false;
 	
 	private Enemy _enemyTarget;
+	
+	private Vector2 _direction = Vector2.Zero;
 	
 	public void SetTarget(Node2D target)
 	{
@@ -21,38 +27,68 @@ public partial class Projectile : Node2D
 		}
 	}
 	
+	public void SetDirection(Vector2 direction)
+	{
+		_direction = direction.Normalized();
+		_hasTarget = false;
+	}
+	
 	public override void _PhysicsProcess(double delta)
 	{
-		try
+		if (_isHoming)
 		{
-			var direction = (_target.GlobalPosition - GlobalPosition).Normalized();
-			Position += direction * _speed * (float)delta;
-
-			// Optional: Check if the projectile has reached the target
-			if (GlobalPosition.DistanceTo(_target.GlobalPosition) < 1.0f)
+			try
 			{
-				if (_enemyTarget != null)
+				var direction = (_target.GlobalPosition - GlobalPosition).Normalized();
+				Position += direction * _speed * (float)delta;
+				
+				// Optional: Check if the projectile has reached the target
+				/*if (GlobalPosition.DistanceTo(_target.GlobalPosition) < 1.0f)
 				{
-					_enemyTarget.TakeDamage(_damage); // Example damage value
-				}
+					if (_enemyTarget != null)
+					{
+						_enemyTarget.TakeDamage(_damage); // Example damage value
+					}
 
-				// Handle impact logic here (e.g., apply damage)
-				QueueFree();
+					// Handle impact logic here (e.g., apply damage)
+					QueueFree();
+				}*/
 			}
-
-			base._PhysicsProcess(delta);
+			catch (Exception e)
+			{
+				GD.PrintErr(e);
+			}
 		}
-		catch (Exception e)
+		else
 		{
-			GD.PrintErr(e);
+			Position += _direction * _speed * (float)delta;
 		}
+		
+		base._PhysicsProcess(delta);
 	}
 
+	public void OnBodyEntered(Node2D body)
+	{
+		if (body is Enemy enemy)
+		{
+			enemy.TakeDamage(_damage);
+			QueueFree();
+		}
+	}
+	
 	public override void _Process(double delta)
 	{
 		base._Process(delta);
-		
-		if (_hasTarget && !IsInstanceValid(_target))
+
+		if (_dieAfterTime)
+		{
+			_lifetime -= (float)delta;
+			if (_lifetime <= 0f)
+			{
+				QueueFree();
+			}
+		}
+		else if (_hasTarget && !IsInstanceValid(_target))
 		{
 			// Target was lost
 			QueueFree();

@@ -1,7 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://ca8annw6inoo"]
+[gd_scene load_steps=10 format=3 uid="uid://ca8annw6inoo"]
 
 [ext_resource type="Script" uid="uid://b5utcwv4orwjd" path="res://Prefabs/Player.cs" id="1_5wxv7"]
 [ext_resource type="Texture2D" uid="uid://etd12yw30v8h" path="res://Textures/character.png" id="1_y6xdh"]
+[ext_resource type="Script" uid="uid://dl1iw4lccrmqg" path="res://Prefabs/PlayerHandAnchor.cs" id="3_2nftw"]
+[ext_resource type="Texture2D" uid="uid://ckcxn6ioas1q3" path="res://Textures/bell.png" id="3_y5hcb"]
+[ext_resource type="Script" uid="uid://ctr4l2appg3nw" path="res://Scripts/PlayerShooter.cs" id="4_knrd4"]
+[ext_resource type="PackedScene" uid="uid://u7udpaerm5lc" path="res://Prefabs/sound_wave.tscn" id="5_hck1p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5wxv7"]
 radius = 2.0
@@ -38,3 +42,19 @@ texture_scale = 5.0
 texture_filter = 1
 position = Vector2(0, -6)
 texture = ExtResource("1_y6xdh")
+
+[node name="HandAnchor" type="Node2D" parent="."]
+position = Vector2(0, -4)
+script = ExtResource("3_2nftw")
+
+[node name="Shooter" type="Node2D" parent="HandAnchor"]
+z_index = 3
+position = Vector2(10, -3)
+rotation = -1.5708
+script = ExtResource("4_knrd4")
+_bulletScene = ExtResource("5_hck1p")
+
+[node name="Bell" type="Sprite2D" parent="HandAnchor/Shooter"]
+texture_filter = 1
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("3_y5hcb")

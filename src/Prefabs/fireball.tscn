@@ -18,3 +18,5 @@ script = ExtResource("2_ugs1m")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_8cj4l")
 debug_color = Color(0.878058, 0, 0.323975, 0.42)
+
+[connection signal="body_entered" from="Area2D" to="." method="OnBodyEntered"]
