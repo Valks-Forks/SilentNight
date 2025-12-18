@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dy8cr46d26jyy"]
+
+[ext_resource type="Texture2D" uid="uid://c3qsscsti70bl" path="res://Textures/projectiles.png" id="1_8cj4l"]
+[ext_resource type="Script" uid="uid://d4cgaqwkjfy37" path="res://Scripts/Projectile.cs" id="2_ugs1m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8cj4l"]
+radius = 8.0
+
+[node name="Fireball" type="Sprite2D"]
+z_index = 4
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_8cj4l")
+script = ExtResource("2_ugs1m")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_8cj4l")
+debug_color = Color(0.878058, 0, 0.323975, 0.42)

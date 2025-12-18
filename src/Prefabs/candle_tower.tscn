@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dyc2qwg3xjusa"]
+[gd_scene load_steps=9 format=3 uid="uid://dyc2qwg3xjusa"]
 
 [ext_resource type="Texture2D" uid="uid://b1jmkgyeilvp2" path="res://Textures/candle_tower.png" id="1_v2qs2"]
-[ext_resource type="Script" uid="uid://d0iosqpnuminp" path="res://Scripts/Tower.cs" id="2_ge4g3"]
+[ext_resource type="Script" uid="uid://koxmgyc7h3ao" path="res://Scripts/ProjectileTower.cs" id="2_v2qs2"]
+[ext_resource type="PackedScene" uid="uid://dy8cr46d26jyy" path="res://Prefabs/fireball.tscn" id="3_ge4g3"]
+[ext_resource type="Script" uid="uid://untc0srmc0oi" path="res://Scripts/TowerArea.cs" id="4_vvmw0"]
 
 [sub_resource type="Gradient" id="Gradient_5wxv7"]
 offsets = PackedFloat32Array(0, 0.577465)
@@ -16,33 +18,38 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3dryh"]
 radius = 7.0
-height = 24.0
+height = 32.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3dryh"]
 radius = 31.11
 
-[node name="CandleTower" type="Sprite2D" node_paths=PackedStringArray("_detectionArea")]
+[node name="CandleTower" type="Sprite2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea")]
 z_index = 1
 texture_filter = 1
 texture = ExtResource("1_v2qs2")
-script = ExtResource("2_ge4g3")
-_shootInterval = 0.5
-_detectionArea = NodePath("Area2D")
+script = ExtResource("2_v2qs2")
+_projectile = ExtResource("3_ge4g3")
+_projectileSpawnPoint = NodePath("SpawnPoint")
+_detectionArea = NodePath("AreaOfAttack")
 
-[node name="PointLight2D2" type="PointLight2D" parent="."]
+[node name="Light" type="PointLight2D" parent="."]
 position = Vector2(0, 7)
 color = Color(0.937255, 0.917647, 0.564706, 1)
 energy = 0.84
 texture = SubResource("GradientTexture2D_3dryh")
 texture_scale = 7.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="Collider" type="StaticBody2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, 3)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collider"]
 shape = SubResource("CapsuleShape2D_3dryh")
+debug_color = Color(0.788235, 0, 0.152941, 0.619608)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="AreaOfAttack" type="Area2D" parent="."]
+script = ExtResource("4_vvmw0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaOfAttack"]
 shape = SubResource("CircleShape2D_3dryh")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, -18)

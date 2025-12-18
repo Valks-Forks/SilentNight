@@ -28,6 +28,7 @@ _speed = 32.0
 shape = SubResource("CircleShape2D_5wxv7")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = -1
 position = Vector2(0, -4)
 energy = 0.5
 texture = SubResource("GradientTexture2D_y5hcb")

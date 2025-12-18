@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=4 uid="uid://bmii3uftb3evn"]
+[gd_scene load_steps=15 format=4 uid="uid://bmii3uftb3evn"]
 
 [ext_resource type="Texture2D" uid="uid://wnvwuv5n5cr1" path="res://Textures/tilemap.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://ca8annw6inoo" path="res://Prefabs/player.tscn" id="2_qxrlw"]
 [ext_resource type="Script" uid="uid://ktb3u5vswamd" path="res://Scripts/tile_map.gd" id="2_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://dyc2qwg3xjusa" path="res://Prefabs/candle_tower.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://jwci2yq06ey8" path="res://Prefabs/dummy_enemy.tscn" id="5_wowpa"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wrm1d"]
 polygon = PackedVector2Array(0, -4, -8, 0, 0, 4, 8, 0)
@@ -77,7 +78,11 @@ zoom = Vector2(5, 5)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 position = Vector2(0, 1)
-color = Color(0.261477, 0.261477, 0.261477, 1)
+color = Color(0.19395, 0.20064, 0.410902, 1)
 
 [node name="CandleTower" parent="." instance=ExtResource("4_3dryh")]
-position = Vector2(30, 37)
+position = Vector2(29, 38)
+_executionInterval = 1.0
+
+[node name="DummyEnemy" parent="." instance=ExtResource("5_wowpa")]
+position = Vector2(52, 53)

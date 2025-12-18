@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://jwci2yq06ey8"]
+
+[ext_resource type="Script" uid="uid://7jp0jcdka5k4" path="res://Scripts/Enemy.cs" id="1_20dl3"]
+[ext_resource type="Texture2D" uid="uid://drnk0h3grm6me" path="res://icon.svg" id="2_xxs1f"]
+[ext_resource type="Texture2D" uid="uid://bgpioai8xlx7i" path="res://Textures/Healthbar1.png" id="3_7dj25"]
+[ext_resource type="Texture2D" uid="uid://esyojiexsj7s" path="res://Textures/Healthbar3.png" id="4_qcu3i"]
+[ext_resource type="Texture2D" uid="uid://d4kubmav6etwv" path="res://Textures/Healthbar2.png" id="5_o18w3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
+size = Vector2(30, 30)
+
+[node name="DummyEnemy" type="CharacterBody2D" node_paths=PackedStringArray("_healthBar")]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_20dl3")
+_healthBar = NodePath("TextureProgressBar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_i6g32")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_xxs1f")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+texture_filter = 1
+offset_left = -36.0
+offset_top = -60.0
+offset_right = 12.0
+offset_bottom = -20.0
+scale = Vector2(1.5, 1.5)
+max_value = 10.0
+value = 10.0
+texture_under = ExtResource("3_7dj25")
+texture_over = ExtResource("4_qcu3i")
+texture_progress = ExtResource("5_o18w3")
