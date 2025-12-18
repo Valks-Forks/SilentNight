@@ -19,6 +19,7 @@ fill_from = Vector2(0.5, 0.5)
 
 [node name="Player" type="CharacterBody2D"]
 z_index = 2
+y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_5wxv7")
 _speed = 32.0

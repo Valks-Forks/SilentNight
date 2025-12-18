@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=4 uid="uid://bmii3uftb3evn"]
+[gd_scene load_steps=14 format=4 uid="uid://bmii3uftb3evn"]
 
 [ext_resource type="Texture2D" uid="uid://wnvwuv5n5cr1" path="res://Textures/tilemap.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://ca8annw6inoo" path="res://Prefabs/player.tscn" id="2_qxrlw"]
 [ext_resource type="Script" uid="uid://ktb3u5vswamd" path="res://Scripts/tile_map.gd" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dyc2qwg3xjusa" path="res://Prefabs/candle_tower.tscn" id="4_3dryh"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wrm1d"]
 polygon = PackedVector2Array(0, -4, -8, 0, 0, 4, 8, 0)
@@ -66,7 +67,9 @@ tile_set = SubResource("TileSet_2poj3")
 script = ExtResource("2_wrm1d")
 
 [node name="Player" parent="." instance=ExtResource("2_qxrlw")]
-position = Vector2(8, 12)
+position = Vector2(-1, 22)
+scale = Vector2(0.5, 0.5)
+_speed = 48.0
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 z_index = 3
@@ -75,3 +78,6 @@ zoom = Vector2(5, 5)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 position = Vector2(0, 1)
 color = Color(0.261477, 0.261477, 0.261477, 1)
+
+[node name="CandleTower" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(30, 37)
