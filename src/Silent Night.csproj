@@ -4,4 +4,8 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>SilentNight</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OmegaLeo.HelperLib" Version="1.1.2" />
+    <PackageReference Include="OmegaLeo.HelperLib.Game" Version="1.1.2" />
+  </ItemGroup>
 </Project>

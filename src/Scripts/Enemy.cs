@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Enemy : Node2D
+public partial class Enemy : CharacterBody2D
 {
 	[Export] private int _health = 10;
 	[Export] private int _damage = 1;
@@ -11,14 +11,71 @@ public partial class Enemy : Node2D
 	
 	[Export] private TextureProgressBar _healthBar;
 	
+	[Export] private NavigationAgent2D _navigationAgent;
+	
+	private Node2D _currentTarget;
+	
 	public override void _Ready()
 	{
 		base._Ready();
-		
 		_healthBar.MaxValue = _maxHealth;
 		_healthBar.Value = _health;
 		
 		AddToGroup("Enemies");
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (GameplayManager.Instance == null || GameplayManager.Instance.Workshop == null)
+		{
+			return;
+		}
+		
+		if (_currentTarget == null)
+		{
+			_currentTarget = GameplayManager.Instance.Workshop;
+			MakePath();
+		}
+
+		var nextPos = _navigationAgent.GetNextPathPosition();
+		var toNext = nextPos - GlobalPosition;
+		// small threshold to avoid jitter when very close
+		if (toNext.Length() < 1f)
+		{
+			Velocity = Vector2.Zero;
+		}
+		else
+		{
+			// move toward the next path position (no negation)
+			Velocity = toNext.Normalized() * _speed;
+		}
+
+		MoveAndSlide();
+	}
+
+	public void SafeVelocityCalculated(Vector2 velocity)
+	{
+		Velocity = velocity;
+	}
+	
+	private void MakePath()
+	{
+		if (GameplayManager.Instance == null || GameplayManager.Instance.Workshop == null)
+		{
+			return;
+		}
+		
+		if (_currentTarget == null)
+		{
+			_currentTarget = GameplayManager.Instance.Workshop;
+		}
+		
+		_navigationAgent.TargetPosition = _currentTarget.GlobalPosition;
+	}
+	
+	private void OnTimerTimeout()
+	{
+		MakePath();
 	}
 	
 	public void TakeDamage(int damage)

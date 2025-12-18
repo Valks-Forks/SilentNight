@@ -15,6 +15,10 @@ run/main_scene="uid://bmii3uftb3evn"
 config/features=PackedStringArray("4.4", "C#")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameplayManager="*res://Scripts/GameplayManager.cs"
+
 [dotnet]
 
 project/assembly_name="Silent Night"
