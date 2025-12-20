@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Godot;
 using Newtonsoft.Json;
+using FileAccess = Godot.FileAccess;
 
 public partial class SettingsManager : InstancedNode<SettingsManager>
 {
@@ -55,6 +57,9 @@ public partial class SettingsManager : InstancedNode<SettingsManager>
     
     public void LoadSettings()
     {
+        if (!FileAccess.FileExists(FileAccessPath))
+            return;
+        
         using var loadFile = FileAccess.Open(FileAccessPath, FileAccess.ModeFlags.Read);
 
         // Read the entire file content.

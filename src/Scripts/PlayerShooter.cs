@@ -9,24 +9,37 @@ public partial class PlayerShooter : Node2D
 	
 	[Export] private float _shootCooldown = 0.75f;
 	private float _timeSinceLastShot = 0f;
+
+	[Export] private string _shootSoundName = "bell_weapon";
 	
 	public override void _PhysicsProcess(double delta)
 	{
-		if (Input.IsActionPressed("shoot") && _timeSinceLastShot >= _shootCooldown)
+		base._PhysicsProcess(delta);
+		
+		if (GameplayManager.Instance.PlacingTurret)
+			return;
+		
+		if (Input.IsActionPressed("shoot") && !IsMouseOverUI() && _timeSinceLastShot >= _shootCooldown)
 		{
 			Shoot();
 			_timeSinceLastShot = 0f;
 		}
 		
 		_timeSinceLastShot += (float)delta;
-		
-		base._PhysicsProcess(delta);
+	}
+	
+	private bool IsMouseOverUI()
+	{
+		var guiGetHoveredControl = GetViewport().GuiGetHoveredControl();
+		return (guiGetHoveredControl != null && (guiGetHoveredControl is TextureButton || guiGetHoveredControl is Button || guiGetHoveredControl is Label || guiGetHoveredControl is TextureRect));
 	}
 
 	public void Shoot()
 	{
 		if (_bulletScene == null)
 			return;
+		
+		SoundManager.Instance.PlaySFX(_shootSoundName);
 
 		var bulletInstance = _bulletScene.Instantiate<Projectile>();
 		bulletInstance.GlobalPosition = GlobalPosition;

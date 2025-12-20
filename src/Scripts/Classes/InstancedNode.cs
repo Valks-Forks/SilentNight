@@ -1,22 +1,26 @@
-using System;
-using GameDevLibrary.Models;
 using Godot;
 
-public partial class InstancedNode<T> : Node where T : class
+public abstract partial class InstancedNode<T> : Node2D where T : Node2D
 {
 	public static T Instance { get; private set; }
 
-	protected InstancedNode()
+	public override void _Ready()
 	{
-		InstancedNode<T>.Instance = (object) InstancedNode<T>.Instance == null ? this as T : throw new InvalidOperationException($"An instance of {typeof (T).Name} already exists.");
-		if ((object) InstancedObject<T>.Instance == null)
-			throw new InvalidOperationException($"Failed to cast {this.GetType().Name} to {typeof (T).Name}.");
+		base._Ready();
+
+		if (Instance != null && Instance != this)
+		{
+			QueueFree();
+			return;
+		}
+
+		Instance = this as T;
 	}
 
-	~InstancedNode()
+	public override void _ExitTree()
 	{
-		if ((object) InstancedNode<T>.Instance != this)
-			return;
-		InstancedNode<T>.Instance = default (T);
+		base._ExitTree();
+		if (Instance == this)
+			Instance = null;
 	}
 }

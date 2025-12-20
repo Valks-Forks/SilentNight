@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using GameDevLibrary.Extensions;
 using GameDevLibrary.Models;
 
-public partial class EnemySpawner : Node2D
+public partial class EnemySpawner : InstancedNode<EnemySpawner>
 {
 	[Export] private EnemySpawn[] _enemies = Array.Empty<EnemySpawn>();
 	[Export] private float _timeBetweenWaves = 5f;
@@ -19,6 +19,10 @@ public partial class EnemySpawner : Node2D
 	[Export] private Node2D[] _spawnedEnemies = Array.Empty<Node2D>();
 	
 	private bool AllEnemiesDefeated => _spawnedEnemies.All(e => !IsInstanceValid(e));
+	
+	public int CurrentWaveIndex => _currentWaveIndex;
+	public int EnemiesAlive => _spawnedEnemies.Count(e => IsInstanceValid(e));
+	public int TotalEnemiesSpawned => _spawnedEnemies.Length;
 	
 	private bool _isSpawningWave = false;
 	
@@ -66,8 +70,8 @@ public partial class EnemySpawner : Node2D
 	
 	public int GetAmountOfEnemiesToSpawn(int waveProgression)
 	{
-		var minAmount = (int)MinAmountPath.GetPointPosition(waveProgression).Y;
-		var maxAmount = (int)MaxAmountPath.GetPointPosition(waveProgression).Y;
+		var minAmount = (int)MinAmountPath.Sample(waveProgression);
+		var maxAmount = (int)MaxAmountPath.Sample(waveProgression);
 		return GD.RandRange(minAmount, maxAmount);
 	}
 }

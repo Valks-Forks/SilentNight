@@ -12,6 +12,7 @@ texture_filter = 1
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("1_lkgcw")
 script = ExtResource("2_ocgjp")
+_rotateTowardsMovement = false
 
 [node name="Area2D" type="Area2D" parent="."]
 

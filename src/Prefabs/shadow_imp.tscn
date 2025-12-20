@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://jwci2yq06ey8"]
+[gd_scene load_steps=13 format=3 uid="uid://jwci2yq06ey8"]
 
 [ext_resource type="Script" uid="uid://7jp0jcdka5k4" path="res://Scripts/Enemy.cs" id="1_v1b38"]
 [ext_resource type="PackedScene" uid="uid://8hj23t2gmt1j" path="res://Prefabs/shadow_star.tscn" id="2_20o8m"]
@@ -6,6 +6,26 @@
 [ext_resource type="Texture2D" uid="uid://bgpioai8xlx7i" path="res://Textures/Healthbar1.png" id="3_k8feq"]
 [ext_resource type="Texture2D" uid="uid://esyojiexsj7s" path="res://Textures/Healthbar3.png" id="4_ogijl"]
 [ext_resource type="Texture2D" uid="uid://d4kubmav6etwv" path="res://Textures/Healthbar2.png" id="5_ytq80"]
+
+[sub_resource type="Curve" id="Curve_20o8m"]
+_limits = [1.0, 100.0, 1.0, 14.0]
+_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 20), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_k8feq"]
+_limits = [1.0, 48.0, 1.0, 14.0]
+_data = [Vector2(1, 6), 0.0, 0.0, 0, 0, Vector2(14, 24), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ogijl"]
+_limits = [1.0, 25.0, 1.0, 14.0]
+_data = [Vector2(1, 10), 0.0, 0.0, 0, 0, Vector2(6, 15), 0.0, 0.0, 0, 0, Vector2(12, 20), 0.0, 0.0, 0, 0, Vector2(14, 25), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_ytq80"]
+_limits = [0.0, 50.0, 1.0, 14.0]
+_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 10), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
 size = Vector2(80, 80)
@@ -18,7 +38,10 @@ z_index = 2
 scale = Vector2(0.05, 0.05)
 motion_mode = 1
 script = ExtResource("1_v1b38")
-_speed = 16.0
+_healthCurve = SubResource("Curve_20o8m")
+_speedCurve = SubResource("Curve_k8feq")
+_damageCurve = SubResource("Curve_ogijl")
+_rewardCurve = SubResource("Curve_ytq80")
 _healthBar = NodePath("TextureProgressBar")
 _navigationAgent = NodePath("NavigationAgent2D")
 _projectileScene = ExtResource("2_20o8m")

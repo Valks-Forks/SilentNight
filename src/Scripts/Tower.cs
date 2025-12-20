@@ -2,7 +2,7 @@ using Godot;
 using System;
 using SilentNight.Scripts.MethodExtensions;
 
-public partial class Tower : Node2D
+public partial class Tower : RigidBody2D
 {
 	[Export] private float _executionInterval = 0.5f;
 	[Export] private TowerArea _detectionArea;
@@ -19,6 +19,15 @@ public partial class Tower : Node2D
 	
 	[Export] private TargetingMode _targetingMode = TargetingMode.Nearest;
 
+	private bool _isPlacing = false;
+	
+	public void StartPlacing()
+	{
+		_isPlacing = true;
+		
+		//Freeze = true;
+	}
+	
 	public override void _Ready()
 	{
 		base._Ready();
@@ -30,10 +39,31 @@ public partial class Tower : Node2D
 		}
 	}
 
+	public override void _PhysicsProcess(double delta)
+	{
+		base._PhysicsProcess(delta);
+		
+		if (_isPlacing)
+		{
+			var mousePosition = GetGlobalMousePosition();
+			GlobalPosition = mousePosition;
+		}
+	}
+
 	public override void _Process(double delta)
 	{
 		_timeSinceLastShot += delta;
 
+		if (Input.IsActionJustPressed("shoot") && _isPlacing)
+		{
+			_isPlacing = false;
+			//Freeze = false;
+			GameplayManager.Instance.PlacingTurret = false;
+		}
+
+		if (_isPlacing)
+			return;
+		
 		if (_timeSinceLastShot >= _executionInterval && _detectionArea.IsEnemyInRange)
 		{
 			Node2D target;
@@ -67,6 +97,9 @@ public partial class Tower : Node2D
 
 	public void TakeDamage(int damage)
 	{
+		if (_isPlacing)
+			return;
+		
 		_health -= damage;
 		if (_healthBar != null)
 		{

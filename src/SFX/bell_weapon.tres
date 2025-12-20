@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SFX" load_steps=3 format=3 uid="uid://hjym8l3fm3n"]
+
+[ext_resource type="AudioStream" uid="uid://cjjmdbrmhjb07" path="res://SFX/159765__timgormly__cowbell_os_5.wav" id="1_28wr2"]
+[ext_resource type="Script" uid="uid://bcfdndl43343k" path="res://Scripts/Classes/SFX.cs" id="1_furlk"]
+
+[resource]
+script = ExtResource("1_furlk")
+Name = "bell_weapon"
+Stream = ExtResource("1_28wr2")
+metadata/_custom_type_script = "uid://bcfdndl43343k"

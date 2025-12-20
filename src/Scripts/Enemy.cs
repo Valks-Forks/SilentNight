@@ -3,11 +3,16 @@ using System;
 
 public partial class Enemy : CharacterBody2D
 {
-	[Export] private int _health = 10;
-	[Export] private int _damage = 1;
-	[Export] private float _speed = 8f;
-	[Export] private int _maxHealth = 10;
-	[Export] private int _reward = 5;
+	private int _health;
+	private int _damage => _damageCurve != null ? (int)_damageCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 1;
+	private float _speed => _speedCurve != null ? (float)_speedCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 16f;
+	private int _maxHealth => _healthCurve != null ? (int)_healthCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 10;
+	private int _reward => _rewardCurve != null ? (int)_rewardCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 5;
+	
+	[Export] private Curve _healthCurve;
+	[Export] private Curve _speedCurve;
+	[Export] private Curve _damageCurve;
+	[Export] private Curve _rewardCurve;
 	
 	[Export] private TextureProgressBar _healthBar;
 	
@@ -25,6 +30,7 @@ public partial class Enemy : CharacterBody2D
 	public override void _Ready()
 	{
 		base._Ready();
+		_health = _maxHealth;
 		_healthBar.MaxValue = _maxHealth;
 		_healthBar.Value = _health;
 		
@@ -140,7 +146,7 @@ public partial class Enemy : CharacterBody2D
 	protected virtual void Die()
 	{
 		// TODO: Add reward to player currency
-		
+		GameplayManager.Instance.Currency += _reward;
 		QueueFree();
 	}
 	

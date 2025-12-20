@@ -17,6 +17,8 @@ public partial class Projectile : Node2D
 	
 	private Vector2 _direction = Vector2.Zero;
 	
+	[Export] private bool _rotateTowardsMovement = true;
+	
 	public void SetTarget(Node2D target)
 	{
 		_target = target;
@@ -25,12 +27,37 @@ public partial class Projectile : Node2D
 		{
 			_enemyTarget = enemy;
 		}
+		
+		if (_rotateTowardsMovement)
+		{
+			Rotate();
+		}
 	}
 	
 	public void SetDirection(Vector2 direction)
 	{
 		_direction = direction.Normalized();
 		_hasTarget = false;
+		
+		if (_rotateTowardsMovement)
+		{
+			Rotate();
+		}
+	}
+
+	private void Rotate()
+	{
+		if (_hasTarget)
+		{
+			// Rotate towards the target
+			var rotationAngle = GlobalPosition.AngleToPoint(_target.GlobalPosition);
+			Rotation = rotationAngle;
+		}
+		else
+		{
+			// Rotate based on direction
+			Rotation = _direction.Angle();
+		}
 	}
 	
 	public override void _PhysicsProcess(double delta)

@@ -1,10 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://dx4s44jivendy"]
+[gd_scene load_steps=4 format=3 uid="uid://dx4s44jivendy"]
 
 [ext_resource type="Script" uid="uid://cxvlryf5ahfxw" path="res://Scripts/Managers/SoundManager.cs" id="1_25ke0"]
 [ext_resource type="AudioStream" uid="uid://d5iib5xhaifu" path="res://Music/winter-christmas-silent-night-279980.mp3" id="2_1ohty"]
+[ext_resource type="Resource" uid="uid://hjym8l3fm3n" path="res://SFX/bell_weapon.tres" id="2_tox07"]
 
-[node name="SoundManager" type="Node2D"]
+[node name="SoundManager" type="Node2D" node_paths=PackedStringArray("_musicPlayer")]
 script = ExtResource("1_25ke0")
+_musicPlayer = NodePath("MusicPlayer")
+_sfxArray = Array[Object]([ExtResource("2_tox07")])
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_1ohty")
