@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dx4s44jivendy"]
+
+[ext_resource type="Script" uid="uid://cxvlryf5ahfxw" path="res://Scripts/Managers/SoundManager.cs" id="1_25ke0"]
+[ext_resource type="AudioStream" uid="uid://d5iib5xhaifu" path="res://Music/winter-christmas-silent-night-279980.mp3" id="2_1ohty"]
+
+[node name="SoundManager" type="Node2D"]
+script = ExtResource("1_25ke0")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_1ohty")
+volume_db = -27.368
+autoplay = true
+parameters/looping = true

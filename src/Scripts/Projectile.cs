@@ -69,10 +69,33 @@ public partial class Projectile : Node2D
 
 	public void OnBodyEntered(Node2D body)
 	{
-		if (body is Enemy enemy)
+		if (_dieAfterTime)
 		{
-			enemy.TakeDamage(_damage);
-			QueueFree();
+			if (body is Enemy enemy)
+			{
+				enemy.TakeDamage(_damage);
+				QueueFree();
+			}
+		}
+		else
+		{
+			if (body == _target)
+			{
+				if (body is Enemy enemy)
+				{
+					enemy.TakeDamage(_damage);
+				}
+				else if (body is Tower tower)
+				{
+					tower.TakeDamage(_damage);
+				}
+				else if (body is Workshop workshop)
+				{
+					workshop.TakeDamage(_damage);
+				}
+			
+				QueueFree();
+			}
 		}
 	}
 	

@@ -7,12 +7,18 @@ public partial class PlayerShooter : Node2D
 
 	private Vector2 _direction = Vector2.Right;
 	
+	[Export] private float _shootCooldown = 0.75f;
+	private float _timeSinceLastShot = 0f;
+	
 	public override void _PhysicsProcess(double delta)
 	{
-		if (Input.IsActionJustPressed("shoot"))
+		if (Input.IsActionPressed("shoot") && _timeSinceLastShot >= _shootCooldown)
 		{
 			Shoot();
+			_timeSinceLastShot = 0f;
 		}
+		
+		_timeSinceLastShot += (float)delta;
 		
 		base._PhysicsProcess(delta);
 	}

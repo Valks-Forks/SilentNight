@@ -17,7 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameplayManager="*res://Scripts/GameplayManager.cs"
+SettingsManager="*res://Scripts/Managers/SettingsManager.cs"
+GameplayManager="*res://Scripts/Managers/GameplayManager.cs"
+SoundManager="*res://Scenes/sound_manager.tscn"
 
 [dotnet]
 

@@ -1,16 +1,23 @@
-[gd_scene load_steps=9 format=3 uid="uid://dyc2qwg3xjusa"]
+[gd_scene load_steps=13 format=3 uid="uid://dyc2qwg3xjusa"]
 
 [ext_resource type="Texture2D" uid="uid://b1jmkgyeilvp2" path="res://Textures/candle_tower.png" id="1_v2qs2"]
 [ext_resource type="Script" uid="uid://koxmgyc7h3ao" path="res://Scripts/ProjectileTower.cs" id="2_v2qs2"]
 [ext_resource type="PackedScene" uid="uid://dy8cr46d26jyy" path="res://Prefabs/fireball.tscn" id="3_ge4g3"]
 [ext_resource type="Script" uid="uid://untc0srmc0oi" path="res://Scripts/TowerArea.cs" id="4_vvmw0"]
+[ext_resource type="Texture2D" uid="uid://bgpioai8xlx7i" path="res://Textures/Healthbar1.png" id="5_nx57u"]
+[ext_resource type="Texture2D" uid="uid://esyojiexsj7s" path="res://Textures/Healthbar3.png" id="6_vmgcs"]
+[ext_resource type="Texture2D" uid="uid://d4kubmav6etwv" path="res://Textures/Healthbar2.png" id="7_ufn6x"]
 
-[sub_resource type="Gradient" id="Gradient_5wxv7"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nx57u"]
+friction = 0.0
+rough = true
+
+[sub_resource type="Gradient" id="Gradient_nx57u"]
 offsets = PackedFloat32Array(0, 0.577465)
 colors = PackedColorArray(1, 1, 1, 1, 0.980392, 0.980392, 0.980392, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_3dryh"]
-gradient = SubResource("Gradient_5wxv7")
+gradient = SubResource("Gradient_nx57u")
 width = 16
 height = 16
 fill = 1
@@ -23,14 +30,22 @@ height = 32.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_3dryh"]
 radius = 31.11
 
-[node name="CandleTower" type="Sprite2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea")]
+[node name="CandleTower" type="RigidBody2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea", "_healthBar")]
 z_index = 1
 texture_filter = 1
-texture = ExtResource("1_v2qs2")
+physics_material_override = SubResource("PhysicsMaterial_nx57u")
+gravity_scale = 0.0
 script = ExtResource("2_v2qs2")
 _projectile = ExtResource("3_ge4g3")
 _projectileSpawnPoint = NodePath("SpawnPoint")
 _detectionArea = NodePath("AreaOfAttack")
+_health = 50
+_maxHealth = 50
+_healthBar = NodePath("TextureProgressBar")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_v2qs2")
 
 [node name="Light" type="PointLight2D" parent="."]
 position = Vector2(0, 7)
@@ -39,9 +54,7 @@ energy = 0.84
 texture = SubResource("GradientTexture2D_3dryh")
 texture_scale = 7.0
 
-[node name="Collider" type="StaticBody2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collider"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_3dryh")
 debug_color = Color(0.788235, 0, 0.152941, 0.619608)
 
@@ -53,3 +66,16 @@ shape = SubResource("CircleShape2D_3dryh")
 
 [node name="SpawnPoint" type="Node2D" parent="."]
 position = Vector2(0, -18)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+texture_filter = 1
+offset_left = -12.0
+offset_top = -21.0
+offset_right = 36.0
+offset_bottom = 3.0
+scale = Vector2(0.5, 0.5)
+max_value = 10.0
+value = 10.0
+texture_under = ExtResource("5_nx57u")
+texture_over = ExtResource("6_vmgcs")
+texture_progress = ExtResource("7_ufn6x")

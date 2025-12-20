@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemySpawn" load_steps=3 format=3 uid="uid://jsf3l7wyp6qw"]
 
-[ext_resource type="PackedScene" uid="uid://jwci2yq06ey8" path="res://Prefabs/dummy_enemy.tscn" id="1_7ykga"]
+[ext_resource type="PackedScene" uid="uid://jwci2yq06ey8" path="res://Prefabs/shadow_imp.tscn" id="1_7ykga"]
 [ext_resource type="Script" uid="uid://dikgtdmrpwcq0" path="res://Scripts/Classes/EnemySpawn.cs" id="1_ios43"]
 
 [resource]
