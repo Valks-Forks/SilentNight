@@ -26,11 +26,22 @@ public partial class EnemySpawner : InstancedNode<EnemySpawner>
 	
 	private bool _isSpawningWave = false;
 	
+	private int _timeBeforeNextWaveCounter = 0;
+	private int _timeBeforeNextWaveThreshold = 5;
+
+	private bool _levelUp = false;
+	
 	public override void _Process(double delta)
 	{
 		if ((_currentWaveIndex == 0 || AllEnemiesDefeated) && !_isSpawningWave)
 		{
 			_currentWaveIndex++;
+
+			if (_currentWaveIndex > 1)
+			{
+				GameplayManager.Instance.WaveCleared(GameplayManager.Instance.GetRandomTowerType());
+			}
+			
 			_= SpawnWave();
 		}
 

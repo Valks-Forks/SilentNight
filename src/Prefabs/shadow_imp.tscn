@@ -9,7 +9,7 @@
 
 [sub_resource type="Curve" id="Curve_20o8m"]
 _limits = [1.0, 100.0, 1.0, 14.0]
-_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 20), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 10), 0.0, 0.0, 0, 0, Vector2(14, 30), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_k8feq"]
@@ -19,19 +19,19 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_ogijl"]
 _limits = [1.0, 25.0, 1.0, 14.0]
-_data = [Vector2(1, 10), 0.0, 0.0, 0, 0, Vector2(6, 15), 0.0, 0.0, 0, 0, Vector2(12, 20), 0.0, 0.0, 0, 0, Vector2(14, 25), 0.0, 0.0, 0, 0]
-point_count = 4
+_data = [Vector2(1, 2), 0.0, 0.0, 0, 0, Vector2(14, 12), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Curve" id="Curve_ytq80"]
 _limits = [0.0, 50.0, 1.0, 14.0]
-_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 10), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(14, 15), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
 size = Vector2(80, 80)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v1b38"]
-radius = 320.624
+radius = 300.0
 
 [node name="ShadowImp" type="CharacterBody2D" node_paths=PackedStringArray("_healthBar", "_navigationAgent")]
 z_index = 2

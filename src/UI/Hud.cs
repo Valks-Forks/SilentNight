@@ -1,31 +1,34 @@
 using Godot;
 using System;
 
-public partial class Hud : Control
+public partial class Hud : InstancedControl<Hud>
 {
 	[Export] private Workshop _workshop;
 	[Export] private TextureProgressBar _hpBar;
 	[Export] private Label _waveLabel;
 	[Export] private Label _currencyLabel;
 
-	public override void _Ready()
-	{
-		base._Ready();
-		
-		_workshop.OnHpChanged += OnWorkshopHpChanged;
-	}
+	[Export] private RichTextLabel _messageLabel;
 
 	public override void _Process(double delta)
 	{
 		base._Process(delta);
 		
+		_hpBar.MaxValue = _workshop.GetMaxHp();
+		_hpBar.Value = _workshop.GetHp();
+		
 		_waveLabel.Text = $"Wave: {EnemySpawner.Instance.CurrentWaveIndex} - {EnemySpawner.Instance.EnemiesAlive} / {EnemySpawner.Instance.TotalEnemiesSpawned} Enemies Left";
 		_currencyLabel.Text = GameplayManager.Instance.Currency.ToString();
 	}
-
-	private void OnWorkshopHpChanged(int arg1, int arg2)
+	
+	public void ShowMessage(string message, float duration = 3.0f)
 	{
-		_hpBar.Value = arg1;
-		_hpBar.MaxValue = arg2;
+		_messageLabel.Text = message;
+		_messageLabel.Visible = true;
+		
+		_messageLabel.GetTree().CreateTimer(duration).Timeout += () =>
+		{
+			_messageLabel.Visible = false;
+		};
 	}
 }

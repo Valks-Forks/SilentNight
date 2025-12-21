@@ -5,6 +5,8 @@ public partial class PlayerShooter : Node2D
 {
 	[Export] private PackedScene _bulletScene;
 
+	[Export] private Curve _damageCurve;
+	
 	private Vector2 _direction = Vector2.Right;
 	
 	[Export] private float _shootCooldown = 0.75f;
@@ -45,6 +47,8 @@ public partial class PlayerShooter : Node2D
 		bulletInstance.GlobalPosition = GlobalPosition;
 		bulletInstance.Rotation = Rotation;
 
+		bulletInstance.SetDamage((int)_damageCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex));
+		
 		var direction = _direction.Rotated(GlobalRotation - 17.5f);
 		
 		bulletInstance.SetDirection(direction);

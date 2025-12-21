@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dyc2qwg3xjusa"]
+[gd_scene load_steps=16 format=3 uid="uid://dyc2qwg3xjusa"]
 
 [ext_resource type="Texture2D" uid="uid://b1jmkgyeilvp2" path="res://Textures/candle_tower.png" id="1_v2qs2"]
 [ext_resource type="Script" uid="uid://koxmgyc7h3ao" path="res://Scripts/ProjectileTower.cs" id="2_v2qs2"]
@@ -11,6 +11,16 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nx57u"]
 friction = 0.0
 rough = true
+
+[sub_resource type="Curve" id="Curve_vmgcs"]
+_limits = [0.0, 30.0, 1.0, 15.0]
+_data = [Vector2(1, 1), 0.0, 0.0, 0, 0, Vector2(15, 17), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_nx57u"]
+_limits = [0.0, 1000.0, 1.0, 15.0]
+_data = [Vector2(1, 75), 0.0, 0.0, 0, 0, Vector2(15, 1000), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_nx57u"]
 offsets = PackedFloat32Array(0, 0.577465)
@@ -28,9 +38,13 @@ radius = 7.0
 height = 32.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3dryh"]
-radius = 31.11
+radius = 50.0
 
-[node name="CandleTower" type="RigidBody2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea", "_healthBar")]
+[sub_resource type="LabelSettings" id="LabelSettings_nx57u"]
+font_size = 5
+outline_size = 1
+
+[node name="CandleTower" type="RigidBody2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea", "_healthBar", "_light", "_label")]
 z_index = 1
 texture_filter = 1
 physics_material_override = SubResource("PhysicsMaterial_nx57u")
@@ -39,10 +53,14 @@ freeze = true
 script = ExtResource("2_v2qs2")
 _projectile = ExtResource("3_ge4g3")
 _projectileSpawnPoint = NodePath("SpawnPoint")
+_damageCurve = SubResource("Curve_vmgcs")
+_executionInterval = 0.75
 _detectionArea = NodePath("AreaOfAttack")
 _health = 50
-_maxHealth = 50
 _healthBar = NodePath("TextureProgressBar")
+_light = NodePath("Light")
+_healthCurve = SubResource("Curve_nx57u")
+_label = NodePath("TextureProgressBar/Label")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -74,10 +92,21 @@ texture_filter = 1
 offset_left = -12.0
 offset_top = -21.0
 offset_right = 36.0
-offset_bottom = 3.0
+offset_bottom = -13.0
 scale = Vector2(0.5, 0.5)
 max_value = 10.0
 value = 10.0
 texture_under = ExtResource("5_nx57u")
 texture_over = ExtResource("6_vmgcs")
 texture_progress = ExtResource("7_ufn6x")
+
+[node name="Label" type="Label" parent="TextureProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "75/75"
+label_settings = SubResource("LabelSettings_nx57u")
+horizontal_alignment = 1

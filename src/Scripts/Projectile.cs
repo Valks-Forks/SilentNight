@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class Projectile : Node2D
 {
@@ -18,6 +20,10 @@ public partial class Projectile : Node2D
 	private Vector2 _direction = Vector2.Zero;
 	
 	[Export] private bool _rotateTowardsMovement = true;
+	
+	[Export] private bool _areaOfEffect = false;
+	
+	private List<Enemy> _affectedEnemies = new List<Enemy>();
 	
 	public void SetTarget(Node2D target)
 	{
@@ -66,6 +72,12 @@ public partial class Projectile : Node2D
 		{
 			try
 			{
+				if (!IsInstanceValid(_target))
+				{
+					QueueFree();
+					return;
+				}
+				
 				var direction = (_target.GlobalPosition - GlobalPosition).Normalized();
 				Position += direction * _speed * (float)delta;
 				
@@ -101,6 +113,17 @@ public partial class Projectile : Node2D
 			if (body is Enemy enemy)
 			{
 				enemy.TakeDamage(_damage);
+				
+				if (_areaOfEffect)
+				{
+					foreach (var affectedEnemy in _affectedEnemies.Where(e => IsInstanceValid(e) && e != enemy))
+					{
+						var discountedDamage = Math.Max(1, (int)(_damage * 0.5f));
+						
+						affectedEnemy.TakeDamage(discountedDamage);
+					}
+				}
+				
 				QueueFree();
 			}
 		}
@@ -111,6 +134,16 @@ public partial class Projectile : Node2D
 				if (body is Enemy enemy)
 				{
 					enemy.TakeDamage(_damage);
+					
+					if (_areaOfEffect)
+					{
+						foreach (var affectedEnemy in _affectedEnemies.Where(e => IsInstanceValid(e) && e != enemy))
+						{
+							var discountedDamage = Math.Max(1, (int)(_damage * 0.5f));
+						
+							affectedEnemy.TakeDamage(discountedDamage);
+						}
+					}
 				}
 				else if (body is Tower tower)
 				{
@@ -123,6 +156,22 @@ public partial class Projectile : Node2D
 			
 				QueueFree();
 			}
+		}
+	}
+	
+	public void OnBodyEnteredAreaOfEffect(Node2D body)
+	{
+		if (body is Enemy enemy && !_affectedEnemies.Contains(enemy))
+		{
+			_affectedEnemies.Add(enemy);
+		}
+	}
+	
+	public void OnBodyExitedAreaOfEffect(Node2D body)
+	{
+		if (body is Enemy enemy && _affectedEnemies.Contains(enemy))
+		{
+			_affectedEnemies.Remove(enemy);
 		}
 	}
 	
@@ -143,5 +192,10 @@ public partial class Projectile : Node2D
 			// Target was lost
 			QueueFree();
 		}
+	}
+	
+	public void SetDamage(int damage)
+	{
+		_damage = damage;
 	}
 }

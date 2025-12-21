@@ -24,6 +24,8 @@ y_sort_enabled = true
 physics_material_override = SubResource("PhysicsMaterial_o5yvi")
 gravity_scale = 0.0
 script = ExtResource("1_h4m5q")
+_curhp = 5000
+_maxhp = 5000
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1

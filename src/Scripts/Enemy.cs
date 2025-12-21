@@ -26,6 +26,29 @@ public partial class Enemy : CharacterBody2D
 	private double _timeSinceLastShot = 0.0f;
 	
 	private bool _stopMoving = false;
+
+	public enum AttackType
+	{
+		Melee,
+		Ranged
+	}
+	
+	public enum AdditionalEffect
+	{
+		None,
+		DisableTower
+	}
+	
+	[Export] private AttackType _attackType = AttackType.Ranged;
+	[Export] private AdditionalEffect _additionalEffect = AdditionalEffect.None;
+
+	[Export] private Curve _additionalEffectTimeCurve;
+	[Export] private Curve _additionalEffectChanceCurve;
+	[Export] private Curve _addtionalEffectCooldownCurve;
+	
+	private double _timeSinceLastEffect = 0.0;
+	
+	private double _additionalEffectCooldown => _addtionalEffectCooldownCurve != null ? _addtionalEffectCooldownCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 5.0;
 	
 	public override void _Ready()
 	{
@@ -41,18 +64,76 @@ public partial class Enemy : CharacterBody2D
 	{
 		_timeSinceLastShot += delta;
 
-		if (_timeSinceLastShot >= _firingInterval && _isFiring)
+		switch (_attackType)
 		{
-			if (!IsInstanceValid(_currentTarget))
-			{
-				_currentTarget = GameplayManager.Instance.Workshop;
-			}
+			case AttackType.Ranged:
+				if (_timeSinceLastShot >= _firingInterval && _isFiring)
+				{
+					if (!IsInstanceValid(_currentTarget))
+					{
+						return;
+					}
 			
-			Fire();
+					Fire();
 			
-			_timeSinceLastShot = 0.0;
-		}
+					_timeSinceLastShot = 0.0;
+				}
 
+				break;
+			case AttackType.Melee:
+				if (_timeSinceLastShot >= _firingInterval && _isFiring)
+				{
+					if (!IsInstanceValid(_currentTarget))
+					{
+						return;
+					}
+
+					if (_currentTarget is Tower tower)
+					{
+						tower.TakeDamage((int)_damageCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex));
+					}
+					else if (_currentTarget is Workshop workshop)
+					{
+						workshop.TakeDamage((int)_damageCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex));
+					}
+			
+					_timeSinceLastShot = 0.0;
+				}
+				break;
+		}
+		
+		// Check if not on cooldown
+		if (_timeSinceLastEffect >= _additionalEffectCooldown)
+		{
+			switch (_additionalEffect)
+			{
+				case AdditionalEffect.DisableTower:
+					// Calculate chance to activate
+					if (!IsInstanceValid(_currentTarget))
+					{
+						return;
+					}
+					
+					if (_attackType == AttackType.Melee && _isFiring && _currentTarget is Tower towerTarget)
+					{
+						var chance = _additionalEffectChanceCurve != null ? (float)_additionalEffectChanceCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 0f;
+						var roll = GD.RandRange(0f, 1f);
+						if (roll <= chance)
+						{
+							var duration = _additionalEffectTimeCurve != null ? (float)_additionalEffectTimeCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex) : 1f;
+							towerTarget.DisableTower(duration);
+						}
+					}
+					break;
+				default:
+					break;
+			}
+		}
+		else
+		{
+			_timeSinceLastEffect += delta;
+		}
+		
 		base._Process(delta);
 	}
 
@@ -66,6 +147,7 @@ public partial class Enemy : CharacterBody2D
 		var projectileInstance = _projectileScene.Instantiate<Projectile>();
 		projectileInstance.GlobalPosition = GlobalPosition;
 		projectileInstance.SetTarget(_currentTarget);
+		projectileInstance.SetDamage((int)_damageCurve.Sample(EnemySpawner.Instance.CurrentWaveIndex));
 		GetTree().CurrentScene.AddChild(projectileInstance);
 	}
 
@@ -164,6 +246,8 @@ public partial class Enemy : CharacterBody2D
 		}
 		else if (body is Tower tower)
 		{
+			if (tower.IsPlacing) return;
+			
 			_currentTarget = body;
 			_stopMoving = true;
 			_isFiring = true;

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://ca8annw6inoo"]
+[gd_scene load_steps=11 format=3 uid="uid://ca8annw6inoo"]
 
 [ext_resource type="Script" uid="uid://b5utcwv4orwjd" path="res://Prefabs/Player.cs" id="1_5wxv7"]
 [ext_resource type="Texture2D" uid="uid://etd12yw30v8h" path="res://Textures/character.png" id="1_y6xdh"]
@@ -20,6 +20,11 @@ width = 16
 height = 16
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_hck1p"]
+_limits = [0.0, 20.0, 1.0, 15.0]
+_data = [Vector2(1, 1), 0.0, 0.0, 0, 0, Vector2(15, 13), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Player" type="CharacterBody2D"]
 z_index = 2
@@ -53,6 +58,7 @@ position = Vector2(10, -3)
 rotation = -1.5708
 script = ExtResource("4_knrd4")
 _bulletScene = ExtResource("5_hck1p")
+_damageCurve = SubResource("Curve_hck1p")
 
 [node name="Bell" type="Sprite2D" parent="HandAnchor/Shooter"]
 texture_filter = 1
