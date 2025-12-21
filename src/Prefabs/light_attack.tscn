@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://desrnff1i1vmg"]
+
+[ext_resource type="Texture2D" uid="uid://cjdgjtojh88b2" path="res://Textures/projectiles4.png" id="1_itay5"]
+[ext_resource type="Script" uid="uid://d4cgaqwkjfy37" path="res://Scripts/Projectile.cs" id="2_0ptg3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8cj4l"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_itay5"]
+radius = 40.0
+
+[node name="Light" type="Sprite2D"]
+z_index = 4
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_itay5")
+script = ExtResource("2_0ptg3")
+_damage = 2
+_rotateTowardsMovement = false
+_areaOfEffect = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_8cj4l")
+debug_color = Color(0.878058, 0, 0.323975, 0.42)
+
+[node name="AreaOfEffect" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaOfEffect"]
+shape = SubResource("CircleShape2D_itay5")
+
+[connection signal="body_entered" from="Area2D" to="." method="OnBodyEntered"]
+[connection signal="body_entered" from="AreaOfEffect" to="." method="OnBodyEnteredAreaOfEffect"]
+[connection signal="body_exited" from="AreaOfEffect" to="." method="OnBodyExitedAreaOfEffect"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemySpawn" load_steps=3 format=3 uid="uid://cexe3aa1qfwld"]
+
+[ext_resource type="PackedScene" uid="uid://docoay2drk00i" path="res://Prefabs/frost_wraith.tscn" id="1_mp2n1"]
+[ext_resource type="Script" uid="uid://dikgtdmrpwcq0" path="res://Scripts/Classes/EnemySpawn.cs" id="2_88tis"]
+
+[resource]
+script = ExtResource("2_88tis")
+EnemyScene = ExtResource("1_mp2n1")
+WaveCount = 3
+metadata/_custom_type_script = "uid://dikgtdmrpwcq0"

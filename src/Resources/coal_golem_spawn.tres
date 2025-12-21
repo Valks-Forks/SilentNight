@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemySpawn" load_steps=3 format=3 uid="uid://b8fu5lvm6u2y7"]
+
+[ext_resource type="PackedScene" uid="uid://qcdw61xi8p4i" path="res://Prefabs/coal_golem.tscn" id="1_81cpg"]
+[ext_resource type="Script" uid="uid://dikgtdmrpwcq0" path="res://Scripts/Classes/EnemySpawn.cs" id="2_uxivc"]
+
+[resource]
+script = ExtResource("2_uxivc")
+EnemyScene = ExtResource("1_81cpg")
+WaveCount = 6
+metadata/_custom_type_script = "uid://dikgtdmrpwcq0"

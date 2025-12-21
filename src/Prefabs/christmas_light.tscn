@@ -1,0 +1,113 @@
+[gd_scene load_steps=16 format=3 uid="uid://rbamabx0iarx"]
+
+[ext_resource type="Script" uid="uid://koxmgyc7h3ao" path="res://Scripts/ProjectileTower.cs" id="1_mtvmh"]
+[ext_resource type="PackedScene" uid="uid://desrnff1i1vmg" path="res://Prefabs/light_attack.tscn" id="2_mtvmh"]
+[ext_resource type="Texture2D" uid="uid://cfb2p464l8f2c" path="res://Textures/lighthouse_tower.png" id="3_mtvmh"]
+[ext_resource type="Script" uid="uid://untc0srmc0oi" path="res://Scripts/TowerArea.cs" id="4_8rexq"]
+[ext_resource type="Texture2D" uid="uid://bgpioai8xlx7i" path="res://Textures/Healthbar1.png" id="5_nfipw"]
+[ext_resource type="Texture2D" uid="uid://esyojiexsj7s" path="res://Textures/Healthbar3.png" id="6_pa3yh"]
+[ext_resource type="Texture2D" uid="uid://d4kubmav6etwv" path="res://Textures/Healthbar2.png" id="7_gcupf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nx57u"]
+friction = 0.0
+rough = true
+
+[sub_resource type="Curve" id="Curve_o1ewc"]
+_limits = [0.0, 30.0, 1.0, 15.0]
+_data = [Vector2(1, 2), 0.0, 0.0, 0, 0, Vector2(15, 25), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mtvmh"]
+_limits = [0.0, 2000.0, 1.0, 15.0]
+_data = [Vector2(1, 100), 0.0, 0.0, 0, 0, Vector2(15, 2000), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_nx57u"]
+offsets = PackedFloat32Array(0, 0.577465)
+colors = PackedColorArray(1, 1, 1, 1, 0.980392, 0.980392, 0.980392, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3dryh"]
+gradient = SubResource("Gradient_nx57u")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3dryh"]
+radius = 4.0
+height = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3dryh"]
+radius = 75.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtvmh"]
+font_size = 5
+outline_size = 1
+
+[node name="ChristmasTreeTower" type="RigidBody2D" node_paths=PackedStringArray("_projectileSpawnPoint", "_detectionArea", "_healthBar", "_light", "_label")]
+z_index = 1
+texture_filter = 1
+physics_material_override = SubResource("PhysicsMaterial_nx57u")
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("1_mtvmh")
+_projectile = ExtResource("2_mtvmh")
+_projectileSpawnPoint = NodePath("SpawnPoint")
+_damageCurve = SubResource("Curve_o1ewc")
+_executionInterval = 1.5
+_detectionArea = NodePath("AreaOfAttack")
+_health = 75
+_healthBar = NodePath("TextureProgressBar")
+_type = 1
+_light = NodePath("Light")
+_healthCurve = SubResource("Curve_mtvmh")
+_label = NodePath("TextureProgressBar/Label")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_mtvmh")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, 7)
+color = Color(0.937255, 0.917647, 0.564706, 0.607843)
+energy = 0.84
+blend_mode = 2
+texture = SubResource("GradientTexture2D_3dryh")
+texture_scale = 23.84
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_3dryh")
+debug_color = Color(0.788235, 0, 0.152941, 0.619608)
+
+[node name="AreaOfAttack" type="Area2D" parent="."]
+script = ExtResource("4_8rexq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaOfAttack"]
+shape = SubResource("CircleShape2D_3dryh")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, -18)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+texture_filter = 1
+offset_left = -12.0
+offset_top = -21.0
+offset_right = 36.0
+offset_bottom = 3.0
+scale = Vector2(0.5, 0.5)
+max_value = 10.0
+value = 10.0
+texture_under = ExtResource("5_nfipw")
+texture_over = ExtResource("6_pa3yh")
+texture_progress = ExtResource("7_gcupf")
+
+[node name="Label" type="Label" parent="TextureProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "75/75"
+label_settings = SubResource("LabelSettings_mtvmh")
+horizontal_alignment = 1

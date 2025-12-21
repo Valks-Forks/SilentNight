@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b6bn2bf2l28wn"]
+[gd_scene load_steps=16 format=3 uid="uid://b6bn2bf2l28wn"]
 
 [ext_resource type="Script" uid="uid://b0p1doi7wikgw" path="res://UI/Hud.cs" id="1_uk570"]
 [ext_resource type="Texture2D" uid="uid://crwiwxdwaas4g" path="res://Textures/WorkshopHealthbar1.png" id="2_gppie"]
@@ -13,8 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://rbamabx0iarx" path="res://Prefabs/christmas_light.tscn" id="10_rbci0"]
 [ext_resource type="Texture2D" uid="uid://tssms8osvj8y" path="res://Textures/christmas_tree_tower.png" id="12_mms7u"]
 [ext_resource type="PackedScene" uid="uid://bl4fgdd6mwtil" path="res://Prefabs/christmas_tree.tscn" id="13_281ki"]
+[ext_resource type="Texture2D" uid="uid://df84iv4fb4fv5" path="res://Textures/UI/ultimate_icon1.png" id="14_w37wn"]
+[ext_resource type="Texture2D" uid="uid://b8jbbiniyudr5" path="res://Textures/UI/ultimate_icon2.png" id="15_kg6a8"]
 
-[node name="HUD" type="Control" node_paths=PackedStringArray("_hpBar", "_waveLabel", "_currencyLabel", "_messageLabel")]
+[node name="HUD" type="Control" node_paths=PackedStringArray("_hpBar", "_waveLabel", "_currencyLabel", "_messageLabel", "_ultimateCooldownBar", "_ultimateCooldownLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +30,8 @@ _hpBar = NodePath("MarginContainer/VBoxContainer/TopContainer/TextureProgressBar
 _waveLabel = NodePath("MarginContainer/VBoxContainer/TopContainer/Panel2/Label")
 _currencyLabel = NodePath("MarginContainer/VBoxContainer/TopContainer/Panel/Label")
 _messageLabel = NodePath("MarginContainer/VBoxContainer/MiddleContainer/Middle/RichTextLabel")
+_ultimateCooldownBar = NodePath("MarginContainer/VBoxContainer/BottomContainer/HBoxContainer/TextureProgressBar")
+_ultimateCooldownLabel = NodePath("MarginContainer/VBoxContainer/BottomContainer/HBoxContainer/TextureProgressBar/Label")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -238,3 +242,22 @@ label_settings = ExtResource("5_gppie")
 [node name="BottomContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomContainer"]
+layout_mode = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="MarginContainer/VBoxContainer/BottomContainer/HBoxContainer"]
+layout_mode = 2
+fill_mode = 3
+texture_under = ExtResource("14_w37wn")
+texture_progress = ExtResource("15_kg6a8")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BottomContainer/HBoxContainer/TextureProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

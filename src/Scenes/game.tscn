@@ -123,5 +123,6 @@ MaxAmountPath = ExtResource("9_ldgsr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="HUD" parent="CanvasLayer" node_paths=PackedStringArray("_workshop") instance=ExtResource("10_ldgsr")]
+[node name="HUD" parent="CanvasLayer" node_paths=PackedStringArray("_workshop", "_player") instance=ExtResource("10_ldgsr")]
 _workshop = NodePath("../../Workshop")
+_player = NodePath("../../Player")

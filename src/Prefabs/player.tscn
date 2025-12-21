@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ca8annw6inoo"]
+[gd_scene load_steps=14 format=3 uid="uid://ca8annw6inoo"]
 
 [ext_resource type="Script" uid="uid://b5utcwv4orwjd" path="res://Prefabs/Player.cs" id="1_5wxv7"]
 [ext_resource type="Texture2D" uid="uid://etd12yw30v8h" path="res://Textures/character.png" id="1_y6xdh"]
@@ -6,6 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://ckcxn6ioas1q3" path="res://Textures/bell.png" id="3_y5hcb"]
 [ext_resource type="Script" uid="uid://ctr4l2appg3nw" path="res://Scripts/PlayerShooter.cs" id="4_knrd4"]
 [ext_resource type="PackedScene" uid="uid://u7udpaerm5lc" path="res://Prefabs/sound_wave.tscn" id="5_hck1p"]
+
+[sub_resource type="Curve" id="Curve_juxdh"]
+_limits = [0.99, 100.0, 1.0, 15.0]
+_data = [Vector2(1, 20), 0.0, 0.0, 0, 0, Vector2(15, 100), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_4qbli"]
+_limits = [0.0, 120.0, 1.0, 15.0]
+_data = [Vector2(1, 120), 0.0, 0.0, 0, 0, Vector2(15, 30), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5wxv7"]
 radius = 2.0
@@ -26,12 +36,17 @@ _limits = [0.0, 20.0, 1.0, 15.0]
 _data = [Vector2(1, 1), 0.0, 0.0, 0, 0, Vector2(15, 13), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hck1p"]
+radius = 45.0
+
 [node name="Player" type="CharacterBody2D"]
 z_index = 2
 y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_5wxv7")
 _speed = 32.0
+_ultimateDamageCurve = SubResource("Curve_juxdh")
+_ultimateCooldownCurve = SubResource("Curve_4qbli")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_5wxv7")
@@ -64,3 +79,11 @@ _damageCurve = SubResource("Curve_hck1p")
 texture_filter = 1
 scale = Vector2(0.375, 0.375)
 texture = ExtResource("3_y5hcb")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_hck1p")
+
+[connection signal="body_entered" from="Area2D" to="." method="BodyEnteredUltimateRange"]
+[connection signal="body_exited" from="Area2D" to="." method="BodyLeftUltimateRange"]
