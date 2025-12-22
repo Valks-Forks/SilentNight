@@ -17,21 +17,25 @@ In this tower defense game you must place tower along the map to help you defend
 
 
 His minions fall under the following classifications
-
-Shadow Imp	Begins spawning from the 1st wave	Long range attacker  
-Frost Wraith	Begins spawning from the 3rd wave	Short range melee attacker, may disable towers  
-Coal Golem	Begins spawning from the 6th wave	Short range melee attacker, has bigger health than the others  
+| Minion  | Spawn | Description |
+| ------------- | ------------- |  ------------- |
+| ![Shadow Imp](src/Textures/Enemies/shadow_imp.png)  | Begins spawning from the 1st wave  | Long range attacker  |
+| ![Frost Wraith](src/Textures/Enemies/frost_wraith.png)  | CBegins spawning from the 3rd wave | Short range melee attacker, may disable towers  |
+| ![Coal Golem](src/Textures/Enemies/coal_golem.png)  | Begins spawning from the 6th wave  | Short range melee attacker, has bigger health than the others  |
  
-## Krampus:
+## Boss:
 
- Krampus	Spawns at wave 15	Long range attacker, may disable towers
-
+| Icon  | Spawn | Description |
+| ------------- | ------------- |  ------------- |
+| ![Krampus](src/Textures/Enemies/krampus.png)  | Wave 15  | Long range attacker, may disable towers  |
 
 ## Towers:
 
-Candle Tower	Costs 24 	Short range light, shoots fireballs at a fast rate  
-Christmas Tree Tower	Costs 36 	Medium range light, shoots stars at a medium rate (More damage than the Candle Tower)  
-Christmas Light Tower	Costs 48 	Long range light, shoots light at enemies causing area of effect damage  
+| Tower  | Cost | Description |
+| ------------- | ------------- |  ------------- |
+| ![Candle Tower](src/Textures/candle_tower.png)  | 24 <img src="https://github.com/omegaleo/SilentNight/blob/main/src/Textures/ChristmasSpirit.png" width="24px" height="24px"/> | Short range light, shoots fireballs at a fast rate  |
+| ![Christmas Tree Tower](src/Textures/christmas_tree_tower.png)  | 36 <img src="https://github.com/omegaleo/SilentNight/blob/main/src/Textures/ChristmasSpirit.png" width="24px" height="24px"/> | Medium range light, shoots stars at a medium rate (More damage than the Candle Tower)  |
+| ![Christmas Light Tower](src/Textures/lighthouse_tower.png)  | 48 <img src="https://github.com/omegaleo/SilentNight/blob/main/src/Textures/ChristmasSpirit.png" width="24px" height="24px"/> | Long range light, shoots light at enemies causing area of effect damage  |
 
 
 ## Socials
