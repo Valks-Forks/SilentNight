@@ -1,6 +1,8 @@
 ![Silent Night](assets/logo.png)  
 This game is part of my participation in the Jame Game 2025 Christmas Edition game jam.
 
+[![Discord](https://badgen.net/discord/online-members/Gp87EyBDvD?icon=discord)](https://discord.com/invite/Gp87EyBDvD) 
+
 **Theme**: Light
 
 **Special Object**: Bell
@@ -30,4 +32,7 @@ Christmas Tree Tower	Costs 36 	Medium range light, shoots stars at a medium rate
 Christmas Light Tower	Costs 48 	Long range light, shoots light at enemies causing area of effect damage  
 
 
-Watch me develop it live at: [Twitch](https://twitch.tv/professorleo) || [Youtube (Live + Vods)](https://youtube.com/@omegaleo)
+## Socials
+[![Youtube](https://img.shields.io/youtube/channel/subscribers/UCsdYKC7EK4Z_cpgWt0YiO9Q?style=plastic&label=Youtube&color=red
+)](https://youtube.com/@omegaleo) [![Twitch](https://img.shields.io/twitch/status/professorleo?style=plastic&logoColor=purple&color=purple
+)](https://twitch.tv/professorleo) 
