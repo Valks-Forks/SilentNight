@@ -1,4 +1,4 @@
-# Silent Night
+![Silent Night](assets/logo.png)
 This game is part of my participation in the Jame Game 2025 Christmas Edition game jam.
 
 **Theme**: Light
