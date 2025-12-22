@@ -1,7 +1,9 @@
 ![Silent Night](assets/logo.png)  
 This game is part of my participation in the Jame Game 2025 Christmas Edition game jam.
 
-[![Discord](https://badgen.net/discord/online-members/Gp87EyBDvD?icon=discord)](https://discord.com/invite/Gp87EyBDvD) 
+[![Issues](https://img.shields.io/github/issues/omegaleo/silentnight?color=blue)](https://github.com/omegaleo/silentnight/issues)
+  
+[![Available on itch.io](http://jessemillar.github.io/available-on-itchio-badge/badge-bw.png)](https://omegaleo.itch.io/silent-night)
 
 **Theme**: Light
 
@@ -35,4 +37,4 @@ Christmas Light Tower	Costs 48 	Long range light, shoots light at enemies causin
 ## Socials
 [![Youtube](https://img.shields.io/youtube/channel/subscribers/UCsdYKC7EK4Z_cpgWt0YiO9Q?style=plastic&label=Youtube&color=red
 )](https://youtube.com/@omegaleo) [![Twitch](https://img.shields.io/twitch/status/professorleo?style=plastic&logoColor=purple&color=purple
-)](https://twitch.tv/professorleo) 
+)](https://twitch.tv/professorleo) [![Discord](https://badgen.net/discord/online-members/Gp87EyBDvD?icon=discord)](https://discord.com/invite/Gp87EyBDvD)   
