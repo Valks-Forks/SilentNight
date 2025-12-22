@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://bmii3uftb3evn"]
+[gd_scene load_steps=25 format=4 uid="uid://bmii3uftb3evn"]
 
 [ext_resource type="Texture2D" uid="uid://wnvwuv5n5cr1" path="res://Textures/tilemap.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://bpxqh2vpp88kv" path="res://Scenes/workshop.tscn" id="1_h4fw4"]
@@ -10,6 +10,7 @@
 [ext_resource type="Curve" uid="uid://beuf2kr5nkyuu" path="res://Resources/enemy_spawner_min_curve.tres" id="8_h4fw4"]
 [ext_resource type="Resource" uid="uid://b8fu5lvm6u2y7" path="res://Resources/coal_golem_spawn.tres" id="8_rfjv2"]
 [ext_resource type="Curve" uid="uid://di7fgibg468vi" path="res://Resources/enemy_spawner_max_curve.tres" id="9_ldgsr"]
+[ext_resource type="Resource" uid="uid://ucee0da2716k" path="res://Resources/krampus_spawn.tres" id="9_rku1e"]
 [ext_resource type="PackedScene" uid="uid://b6bn2bf2l28wn" path="res://UI/HUD.tscn" id="10_ldgsr"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wrm1d"]
@@ -92,6 +93,8 @@ position = Vector2(-1, 0)
 
 [node name="Workshop" parent="." instance=ExtResource("1_h4fw4")]
 position = Vector2(-39, -9)
+_curhp = 10000
+_maxhp = 10000
 
 [node name="TileMap" type="TileMapLayer" parent="."]
 y_sort_enabled = true
@@ -118,6 +121,7 @@ color = Color(0.19395, 0.20064, 0.410902, 1)
 position = Vector2(212, 221)
 script = ExtResource("6_i6g32")
 _enemies = [ExtResource("7_v158k"), ExtResource("7_rku1e"), ExtResource("8_rfjv2")]
+_bossSpawn = ExtResource("9_rku1e")
 MinAmountPath = ExtResource("8_h4fw4")
 MaxAmountPath = ExtResource("9_ldgsr")
 

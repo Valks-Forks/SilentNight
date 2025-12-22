@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemySpawn" load_steps=3 format=3 uid="uid://ucee0da2716k"]
+
+[ext_resource type="PackedScene" uid="uid://cjm3xifj4v46d" path="res://Prefabs/krampus.tscn" id="1_rto5j"]
+[ext_resource type="Script" uid="uid://dikgtdmrpwcq0" path="res://Scripts/Classes/EnemySpawn.cs" id="2_fsokn"]
+
+[resource]
+script = ExtResource("2_fsokn")
+EnemyScene = ExtResource("1_rto5j")
+WaveCount = 15
+metadata/_custom_type_script = "uid://dikgtdmrpwcq0"

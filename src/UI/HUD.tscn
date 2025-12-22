@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://b6bn2bf2l28wn"]
+[gd_scene load_steps=20 format=3 uid="uid://b6bn2bf2l28wn"]
 
 [ext_resource type="Script" uid="uid://b0p1doi7wikgw" path="res://UI/Hud.cs" id="1_uk570"]
 [ext_resource type="Texture2D" uid="uid://crwiwxdwaas4g" path="res://Textures/WorkshopHealthbar1.png" id="2_gppie"]
@@ -7,14 +7,25 @@
 [ext_resource type="LabelSettings" uid="uid://d1w3ue7d03wlp" path="res://Theme/Label.tres" id="5_gppie"]
 [ext_resource type="Texture2D" uid="uid://dl61vcnv8vgqj" path="res://Textures/ChristmasSpirit.png" id="6_2ptjp"]
 [ext_resource type="Texture2D" uid="uid://b1jmkgyeilvp2" path="res://Textures/candle_tower.png" id="7_2ptjp"]
+[ext_resource type="FontFile" uid="uid://cyb2h5n7egtxx" path="res://Fonts/HollyFree-MVDLv.ttf" id="7_kg6a8"]
 [ext_resource type="Script" uid="uid://ddxk8hegn1onx" path="res://UI/TowerButton.cs" id="8_md4fy"]
 [ext_resource type="PackedScene" uid="uid://dyc2qwg3xjusa" path="res://Prefabs/candle_tower.tscn" id="9_7i7fj"]
 [ext_resource type="Texture2D" uid="uid://cfb2p464l8f2c" path="res://Textures/lighthouse_tower.png" id="10_am7sw"]
 [ext_resource type="PackedScene" uid="uid://rbamabx0iarx" path="res://Prefabs/christmas_light.tscn" id="10_rbci0"]
+[ext_resource type="LabelSettings" uid="uid://dyjxri6gopdtd" path="res://Theme/tower_level.tres" id="11_8ip7y"]
 [ext_resource type="Texture2D" uid="uid://tssms8osvj8y" path="res://Textures/christmas_tree_tower.png" id="12_mms7u"]
 [ext_resource type="PackedScene" uid="uid://bl4fgdd6mwtil" path="res://Prefabs/christmas_tree.tscn" id="13_281ki"]
 [ext_resource type="Texture2D" uid="uid://df84iv4fb4fv5" path="res://Textures/UI/ultimate_icon1.png" id="14_w37wn"]
 [ext_resource type="Texture2D" uid="uid://b8jbbiniyudr5" path="res://Textures/UI/ultimate_icon2.png" id="15_kg6a8"]
+
+[sub_resource type="Theme" id="Theme_8ip7y"]
+default_font = ExtResource("7_kg6a8")
+default_font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_kg6a8"]
+font = ExtResource("7_kg6a8")
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [node name="HUD" type="Control" node_paths=PackedStringArray("_hpBar", "_waveLabel", "_currencyLabel", "_messageLabel", "_ultimateCooldownBar", "_ultimateCooldownLabel")]
 layout_mode = 3
@@ -121,8 +132,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_8ip7y")
 bbcode_enabled = true
-text = "[b]Wave Cleared![/b]
+text = "[b][font_size=64]Wave Cleared![/font_size][/b]
 
 Candle Tower leveled up!
 Current Level: 2"
@@ -135,7 +147,7 @@ custom_minimum_size = Vector2(36, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="CandleTower" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel")]
+[node name="CandleTower" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel", "_LevelLabel")]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -143,7 +155,9 @@ texture_normal = ExtResource("7_2ptjp")
 stretch_mode = 3
 script = ExtResource("8_md4fy")
 TowerScene = ExtResource("9_7i7fj")
+Cost = 24
 _CostLabel = NodePath("VBoxContainer/HBoxContainer/Label")
+_LevelLabel = NodePath("VBoxContainer/lvlLbl")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/CandleTower"]
 layout_mode = 1
@@ -153,6 +167,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="lvlLbl" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/CandleTower/VBoxContainer"]
+layout_mode = 2
+text = "lvl 1"
+label_settings = ExtResource("11_8ip7y")
+horizontal_alignment = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/CandleTower/VBoxContainer"]
 custom_minimum_size = Vector2(0, 16)
@@ -169,42 +189,7 @@ layout_mode = 2
 text = "25"
 label_settings = ExtResource("5_gppie")
 
-[node name="ChristmasLightTower" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel")]
-texture_filter = 1
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture_normal = ExtResource("10_am7sw")
-stretch_mode = 3
-script = ExtResource("8_md4fy")
-TowerScene = ExtResource("10_rbci0")
-Cost = 50
-_CostLabel = NodePath("VBoxContainer/HBoxContainer/Label")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-alignment = 2
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("6_2ptjp")
-expand_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-text = "25"
-label_settings = ExtResource("5_gppie")
-
-[node name="ChristmasLightTower2" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel")]
+[node name="ChristmasLightTower2" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel", "_LevelLabel")]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -212,8 +197,10 @@ texture_normal = ExtResource("12_mms7u")
 stretch_mode = 3
 script = ExtResource("8_md4fy")
 TowerScene = ExtResource("13_281ki")
-Cost = 75
+Cost = 36
 _CostLabel = NodePath("VBoxContainer/HBoxContainer/Label")
+_LevelLabel = NodePath("VBoxContainer/lvlLbl")
+_TowerType = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower2"]
 layout_mode = 1
@@ -223,6 +210,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="lvlLbl" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower2/VBoxContainer"]
+layout_mode = 2
+text = "lvl 1"
+label_settings = ExtResource("11_8ip7y")
+horizontal_alignment = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower2/VBoxContainer"]
 custom_minimum_size = Vector2(0, 16)
@@ -235,6 +228,49 @@ texture = ExtResource("6_2ptjp")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "25"
+label_settings = ExtResource("5_gppie")
+
+[node name="ChristmasLightTower" type="TextureButton" parent="MarginContainer/VBoxContainer/MiddleContainer/Right" node_paths=PackedStringArray("_CostLabel", "_LevelLabel")]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("10_am7sw")
+stretch_mode = 3
+script = ExtResource("8_md4fy")
+TowerScene = ExtResource("10_rbci0")
+Cost = 48
+_CostLabel = NodePath("VBoxContainer/HBoxContainer/Label")
+_LevelLabel = NodePath("VBoxContainer/lvlLbl")
+_TowerType = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="lvlLbl" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer"]
+layout_mode = 2
+text = "lvl 1"
+label_settings = ExtResource("11_8ip7y")
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("6_2ptjp")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MiddleContainer/Right/ChristmasLightTower/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "25"
 label_settings = ExtResource("5_gppie")
@@ -259,5 +295,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+label_settings = SubResource("LabelSettings_kg6a8")
 horizontal_alignment = 1
 vertical_alignment = 1

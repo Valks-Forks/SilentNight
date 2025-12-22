@@ -18,7 +18,7 @@ public partial class Workshop : Node2D
 		{
 			_curhp = 0;
 			
-			//TODO: Game Loss
+			GameplayManager.Instance.GameOver();
 		}
 		OnHpChanged?.Invoke(_curhp, _maxhp);
 	}

@@ -9,6 +9,7 @@ using GameDevLibrary.Models;
 public partial class EnemySpawner : InstancedNode<EnemySpawner>
 {
 	[Export] private EnemySpawn[] _enemies = Array.Empty<EnemySpawn>();
+	[Export] private EnemySpawn _bossSpawn;
 	[Export] private float _timeBetweenWaves = 5f;
 	[Export] private float _timeBetweenSpawns = 1f; // wait between each enemy spawn
 	private int _currentWaveIndex = 0;
@@ -31,10 +32,23 @@ public partial class EnemySpawner : InstancedNode<EnemySpawner>
 
 	private bool _levelUp = false;
 	
+	private bool _victoryMessageShown = false;
+	
 	public override void _Process(double delta)
 	{
 		if ((_currentWaveIndex == 0 || AllEnemiesDefeated) && !_isSpawningWave)
 		{
+			if (_currentWaveIndex == 15)
+			{
+				if (!_victoryMessageShown)
+				{
+					GameplayManager.Instance.Victory();
+					_victoryMessageShown = true;
+				}
+				
+				return;
+			}
+			
 			_currentWaveIndex++;
 
 			if (_currentWaveIndex > 1)
@@ -51,29 +65,44 @@ public partial class EnemySpawner : InstancedNode<EnemySpawner>
 	private async Task SpawnWave()
 	{
 		_isSpawningWave = true;
-
-		var possibleEnemies = _enemies.Where(e => e.WaveCount <= _currentWaveIndex).ToList();
-
-		var enemiesToSpawn = GetAmountOfEnemiesToSpawn(_currentWaveIndex);
-		_spawnedEnemies = new Node2D[enemiesToSpawn];
-
-		for (int i = 0; i < enemiesToSpawn; i++)
+		
+		var spawnPosition = GlobalPosition;
+		
+		if (_currentWaveIndex == 15)
 		{
-			await Task.Delay(TimeSpan.FromSeconds(_timeBetweenSpawns));
-
-			if (possibleEnemies.Count == 0)
-				continue;
-
-			var enemySpawn = possibleEnemies.Random();
-			var enemyInstance = enemySpawn.EnemyScene.Instantiate<Node2D>();
-
-			var spawnPosition = GlobalPosition;
+			_spawnedEnemies = new Node2D[1];
+			
+			var enemyInstance = _bossSpawn.EnemyScene.Instantiate<Node2D>();
 			enemyInstance.GlobalPosition = spawnPosition;
-
+			
 			GetParent().AddChild(enemyInstance);
+			
+			_spawnedEnemies[0] = enemyInstance;
+		}
+		else
+		{
+			var possibleEnemies = _enemies.Where(e => e.WaveCount <= _currentWaveIndex).ToList();
 
-			var index = i; // capture loop index
-			_spawnedEnemies[index] = enemyInstance;
+			var enemiesToSpawn = GetAmountOfEnemiesToSpawn(_currentWaveIndex);
+			_spawnedEnemies = new Node2D[enemiesToSpawn];
+
+			for (int i = 0; i < enemiesToSpawn; i++)
+			{
+				await Task.Delay(TimeSpan.FromSeconds(_timeBetweenSpawns));
+
+				if (possibleEnemies.Count == 0)
+					continue;
+
+				var enemySpawn = possibleEnemies.Random();
+				var enemyInstance = enemySpawn.EnemyScene.Instantiate<Node2D>();
+
+				enemyInstance.GlobalPosition = spawnPosition;
+
+				GetParent().AddChild(enemyInstance);
+
+				var index = i; // capture loop index
+				_spawnedEnemies[index] = enemyInstance;
+			}
 		}
 
 		_isSpawningWave = false;

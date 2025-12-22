@@ -14,7 +14,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_k8feq"]
 _limits = [1.0, 48.0, 1.0, 14.0]
-_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(14, 12), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(14, 6), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_ogijl"]
@@ -24,7 +24,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_ytq80"]
 _limits = [0.0, 50.0, 1.0, 14.0]
-_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 20), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(14, 13), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_pq00n"]
@@ -62,14 +62,12 @@ _navigationAgent = NodePath("NavigationAgent2D")
 _firingInterval = 1.25
 _projectileScene = ExtResource("2_e2olm")
 _attackType = 0
-_additionalEffect = 1
 _additionalEffectTimeCurve = SubResource("Curve_pq00n")
 _additionalEffectChanceCurve = SubResource("Curve_h4gk3")
 _addtionalEffectCooldownCurve = SubResource("Curve_40t1h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2.38419e-06, -3.57628e-06)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_i6g32")
 one_way_collision = true
 

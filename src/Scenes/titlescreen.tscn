@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://0ig3vvbd7xim"]
+
+[ext_resource type="Script" uid="uid://djrcqgkj2o47s" path="res://UI/TitleScreenButton.cs" id="1_3lblr"]
+[ext_resource type="Texture2D" uid="uid://ehp55yspnsxk" path="res://Textures/logo.png" id="1_h87bp"]
+[ext_resource type="Theme" uid="uid://cvebkqeiul1al" path="res://Theme/titlescreenBtn.tres" id="2_wshof"]
+
+[node name="TitleScreen" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_h87bp")
+
+[node name="StartGameBtn" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_wshof")
+text = "Start Game"
+flat = true
+script = ExtResource("1_3lblr")
+
+[node name="Exit Game" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_wshof")
+text = "Exit Game"
+flat = true
+script = ExtResource("1_3lblr")
+_buttonType = 2

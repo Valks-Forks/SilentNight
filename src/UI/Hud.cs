@@ -47,14 +47,22 @@ public partial class Hud : InstancedControl<Hud>
 		}
 	}
 	
-	public void ShowMessage(string message, float duration = 3.0f)
+	public void ShowMessage(string message, float duration = 3.0f, bool persistent = false)
 	{
 		_messageLabel.Text = message;
 		_messageLabel.Visible = true;
+
+		if (persistent)
+			return;
 		
 		_messageLabel.GetTree().CreateTimer(duration).Timeout += () =>
 		{
 			_messageLabel.Visible = false;
 		};
+	}
+	
+	public void HideMessage()
+	{
+		_messageLabel.Visible = false;
 	}
 }

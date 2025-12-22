@@ -7,6 +7,8 @@ public partial class TowerButton : TextureButton
 
 	[Export] private int Cost = 25;
 	[Export] private Label _CostLabel;
+	[Export] private Label _LevelLabel;
+	[Export] private GameplayManager.TowerType _TowerType;
 	
 	public override void _Ready()
 	{
@@ -14,7 +16,14 @@ public partial class TowerButton : TextureButton
 		
 		_CostLabel.Text = Cost.ToString();
 	}
-	
+
+	public override void _Process(double delta)
+	{
+		base._Process(delta);
+		
+		_LevelLabel.Text = $"lvl {GameplayManager.Instance.GetTowerLevel(_TowerType)}";
+	}
+
 	public override void _Pressed()
 	{
 		base._Pressed();

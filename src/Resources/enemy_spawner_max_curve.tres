@@ -2,5 +2,5 @@
 
 [resource]
 _limits = [0.0, 30.0, 1.0, 14.0]
-_data = [Vector2(1, 7), 0.0, 0.0, 0, 0, Vector2(14, 40), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 7), 0.0, 0.0, 0, 0, Vector2(14, 24), 0.0, 0.0, 0, 0]
 point_count = 2

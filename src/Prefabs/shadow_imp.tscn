@@ -24,7 +24,7 @@ point_count = 2
 
 [sub_resource type="Curve" id="Curve_ytq80"]
 _limits = [0.0, 50.0, 1.0, 14.0]
-_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(14, 15), 0.0, 0.0, 0, 0]
+_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(14, 10), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
