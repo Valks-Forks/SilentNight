@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://br6cylbe3lwib"]
+
+[ext_resource type="FontFile" uid="uid://cyb2h5n7egtxx" path="res://Fonts/HollyFree-MVDLv.ttf" id="1_aswcw"]
+
+[resource]
+default_font = ExtResource("1_aswcw")
+default_font_size = 24

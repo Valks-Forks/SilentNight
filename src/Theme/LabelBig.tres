@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cyr26cgwt0urm"]
+
+[ext_resource type="FontFile" uid="uid://cyb2h5n7egtxx" path="res://Fonts/HollyFree-MVDLv.ttf" id="1_7unys"]
+
+[resource]
+font = ExtResource("1_7unys")
+font_size = 32
+outline_size = 5
+outline_color = Color(0, 0.117647, 0.239216, 1)

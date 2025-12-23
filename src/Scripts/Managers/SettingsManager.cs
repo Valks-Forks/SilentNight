@@ -15,16 +15,17 @@ public partial class SettingsManager : InstancedNode<SettingsManager>
     
     public override void _Ready()
     {
-        LoadSettings();
         base._Ready();
+        LoadSettings();
     }
 
     public T GetSetting<T>(string key, T defaultValue = default)
     {
-        if (_settings.TryGetValue(key, out var value) && value is T typedValue)
+        if (_settings.TryGetValue(key, out object value) && value is T typedValue)
         {
             return typedValue;
         }
+        
         return defaultValue;
     }
     

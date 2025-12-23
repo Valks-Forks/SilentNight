@@ -5,7 +5,8 @@
     <RootNamespace>SilentNight</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OmegaLeo.HelperLib" Version="1.1.2" />
-    <PackageReference Include="OmegaLeo.HelperLib.Game" Version="1.1.2" />
+    <PackageReference Include="OmegaLeo.HelperLib" Version="1.1.3" />
+    <PackageReference Include="OmegaLeo.HelperLib.Changelog" Version="1.1.3" />
+    <PackageReference Include="OmegaLeo.HelperLib.Game" Version="1.1.3" />
   </ItemGroup>
 </Project>

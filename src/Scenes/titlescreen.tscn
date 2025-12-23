@@ -1,8 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://0ig3vvbd7xim"]
+[gd_scene load_steps=11 format=3 uid="uid://0ig3vvbd7xim"]
 
 [ext_resource type="Script" uid="uid://djrcqgkj2o47s" path="res://UI/TitleScreenButton.cs" id="1_3lblr"]
 [ext_resource type="Texture2D" uid="uid://ehp55yspnsxk" path="res://Textures/logo.png" id="1_h87bp"]
-[ext_resource type="Theme" uid="uid://cvebkqeiul1al" path="res://Theme/titlescreenBtn.tres" id="2_wshof"]
+[ext_resource type="Theme" uid="uid://br6cylbe3lwib" path="res://Theme/titlescreenBtnSmall.tres" id="2_up5sg"]
+[ext_resource type="Script" uid="uid://v0w1m07uxi5h" path="res://UI/OptionsMenu.cs" id="4_up5sg"]
+[ext_resource type="LabelSettings" uid="uid://cyr26cgwt0urm" path="res://Theme/LabelBig.tres" id="5_w7bgp"]
+[ext_resource type="LabelSettings" uid="uid://d1w3ue7d03wlp" path="res://Theme/Label.tres" id="6_j0nra"]
+[ext_resource type="Script" uid="uid://ctc7a7ykxfhc1" path="res://UI/Changelog.cs" id="7_w7bgp"]
+[ext_resource type="FontFile" uid="uid://cyb2h5n7egtxx" path="res://Fonts/HollyFree-MVDLv.ttf" id="8_j0nra"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h87bp"]
+bg_color = Color(0.0352941, 0.0941176, 0.2, 1)
+
+[sub_resource type="Theme" id="Theme_wshof"]
+Panel/styles/panel = SubResource("StyleBoxFlat_h87bp")
 
 [node name="TitleScreen" type="Node2D"]
 
@@ -14,6 +25,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
 anchors_preset = 15
@@ -31,15 +47,141 @@ texture = ExtResource("1_h87bp")
 
 [node name="StartGameBtn" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_wshof")
+theme = ExtResource("2_up5sg")
 text = "Start Game"
 flat = true
 script = ExtResource("1_3lblr")
 
+[node name="ChangelogBtn" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_up5sg")
+text = "Changelog"
+flat = true
+script = ExtResource("1_3lblr")
+_buttonType = 2
+
+[node name="Options" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_up5sg")
+text = "Options"
+flat = true
+script = ExtResource("1_3lblr")
+_buttonType = 1
+
 [node name="Exit Game" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_wshof")
+theme = ExtResource("2_up5sg")
 text = "Exit Game"
 flat = true
 script = ExtResource("1_3lblr")
 _buttonType = 2
+
+[node name="OptionsMenu" type="Panel" parent="CanvasLayer" node_paths=PackedStringArray("_musicVolumeSlider", "_sfxVolumeSlider", "_closeButton")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_wshof")
+script = ExtResource("4_up5sg")
+_musicVolumeSlider = NodePath("VBoxContainer/MusicVolume")
+_sfxVolumeSlider = NodePath("VBoxContainer/SFXVolume")
+_closeButton = NodePath("VBoxContainer/Button")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OptionsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="title" type="Label" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Options"
+label_settings = ExtResource("5_w7bgp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+text = "Music Volume"
+label_settings = ExtResource("6_j0nra")
+
+[node name="MusicVolume" type="HSlider" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Label2" type="Label" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = ExtResource("6_j0nra")
+
+[node name="SFXVolume" type="HSlider" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Button" type="Button" parent="CanvasLayer/OptionsMenu/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_up5sg")
+text = "Close"
+flat = true
+
+[node name="Changelog" type="Panel" parent="CanvasLayer" node_paths=PackedStringArray("_changelogTextEdit", "_closeButton")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_wshof")
+script = ExtResource("7_w7bgp")
+_changelogTextEdit = NodePath("VBoxContainer/RichTextLabel")
+_closeButton = NodePath("VBoxContainer/Button")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Changelog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="title" type="Label" parent="CanvasLayer/Changelog/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Changelog"
+label_settings = ExtResource("5_w7bgp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Changelog/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("8_j0nra")
+bbcode_enabled = true
+text = "test"
+fit_content = true
+
+[node name="Button" type="Button" parent="CanvasLayer/Changelog/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_up5sg")
+text = "Close"
+flat = true

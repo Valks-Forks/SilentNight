@@ -7,6 +7,7 @@ public partial class TitleScreenButton : Button
 	{
 		Play,
 		Options,
+		Changelog,
 		Quit
 	}
 	
@@ -20,7 +21,10 @@ public partial class TitleScreenButton : Button
 				GetTree().ChangeSceneToFile("res://Scenes/game.tscn");
 				break;
 			case ButtonType.Options:
-				GD.Print("Options button pressed - functionality not implemented yet.");
+				OptionsMenu.Instance.Toggle();
+				break;
+			case ButtonType.Changelog:
+				Changelog.Instance.Toggle();
 				break;
 			case ButtonType.Quit:
 				GetTree().Quit();
