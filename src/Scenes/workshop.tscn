@@ -41,4 +41,4 @@ texture_scale = 11.21
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(4, 5)
-polygon = PackedVector2Array(-4, 26, 27, 12, 28, 11, 28, -13, -4, -29, -35, -13, -36, 12, -6, 26)
+polygon = PackedVector2Array(-4, 26, 28, 11, -4, -5, -36, 12)
